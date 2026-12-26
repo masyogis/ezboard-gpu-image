@@ -25,11 +25,11 @@ RUN B=https://cdn.jsdelivr.net/npm/three@0.149.0 && for f in build/three.module.
       examples/jsm/utils/BufferGeometryUtils.js examples/jsm/controls/OrbitControls.js examples/jsm/environments/RoomEnvironment.js; do \
       mkdir -p "/opt/ezb/three/$(dirname $f)" && wget -q -O "/opt/ezb/three/$f" "$B/$f" || exit 1; done
 
-# Blender 4.0.2 (sama dengan server), dicek SHA256 resmi blender.org
-RUN F=blender-4.0.2-linux-x64.tar.xz \
- && wget -q -O /tmp/$F https://download.blender.org/release/Blender4.0/$F \
- && echo "5583a5588736da8858c522ef17fff5d73be59c47a6fe91ad29c6f3263e22086a  /tmp/$F" | sha256sum -c --quiet \
- && tar -xJf /tmp/$F -C /opt && mv /opt/blender-4.0.2-linux-x64 /opt/blender && rm -f /tmp/$F
+# Blender 4.5.16 LTS (sama dengan server), dicek SHA256 resmi blender.org
+RUN F=blender-4.5.16-linux-x64.tar.xz \
+ && wget -q -O /tmp/$F https://download.blender.org/release/Blender4.5/$F \
+ && echo "23432b064977908beb1ab4b7f32f024e7331105c875c187dce002aff84b10c11  /tmp/$F" | sha256sum -c --quiet \
+ && tar -xJf /tmp/$F -C /opt && mv /opt/blender-4.5.16-linux-x64 /opt/blender && rm -f /tmp/$F
 
 # tanda versi alat: setup-render.sh / setup-blender.sh membandingkannya dengan alat-versi.txt yang dikirim bersama tugas
 COPY alat-versi.txt /opt/ezb/alat-versi.txt
